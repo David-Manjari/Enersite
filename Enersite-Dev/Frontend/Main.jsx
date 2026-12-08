@@ -1,16 +1,21 @@
 import { StrictMode } from "react";
-import createRoot from "react-dom/client";
-import browserRouter from "react-router-dom";
-import siteProvider from "./context/SiteContext";
-import App from "appp.jsx";
+import {createRoot} from "react-dom/client";
+import {BrowserRouter} from "react-router-dom";
+import {SiteProvider} from "./src/context/SiteContext";
+import App from "./App.jsx";
 
+const root = document.getElementById("root");
 
-createRoot(document.getElementById("root")).render(
+if (!root) {
+  throw new Error('Missing root element in index.html');
+}
+
+createRoot(root).render(
   <StrictMode>
-    <browserRouter>
-        <SiteProvider>
-            <App />
-        </SiteProvider>
-    </browserRouter>
-</StrictMode>
+    <BrowserRouter>
+      <SiteProvider>
+        <App />
+      </SiteProvider>
+    </BrowserRouter>
+  </StrictMode>
 );

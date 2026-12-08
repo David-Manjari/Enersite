@@ -12,7 +12,7 @@ const MOCK_SITE = [
     const site = MOCK_SITE.find((s)=> s.id === siteId);
   
    return (
-    <SiteContext.Provider value={{site:MOCK_SITE, site, setSiteId}}>
+    <SiteContext.Provider value={{sites:MOCK_SITE, site, setSiteId}}>
       {children}
     </SiteContext.Provider>
   );

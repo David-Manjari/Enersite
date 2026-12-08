@@ -6,7 +6,7 @@ export default function SiteSelector() {
 
     return (
         <select value={site.id} onChange={(e) => setSiteId(Number(e.target.value))}>
-            {sites.map((s.) => (
+            {sites.map((s) => (
                 <option key ={s.id} value={s.id}>{s.name}</option>
             ))}
         </select>
